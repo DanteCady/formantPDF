@@ -45,37 +45,13 @@ export default function PDFViewer({ className }: PDFViewerProps) {
     totalPages,
     scale,
     rotation,
-    setPdfDocument,
     setCurrentPage,
     setScale,
     setRotation,
-    setTotalPages,
     filePath,
     fileName
   } = usePDFStore();
 
-  // Load PDF from file path or buffer
-  const loadPDF = async (source: string | ArrayBuffer) => {
-    setIsLoading(true);
-    setError(null);
-    
-    try {
-      const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
-      
-      const loadingTask = pdfjs.getDocument(source);
-      const pdf = await loadingTask.promise;
-      
-      setPdfDocument(pdf);
-      setTotalPages(pdf.numPages);
-      setCurrentPage(1);
-    } catch (err) {
-      console.error('Error loading PDF:', err);
-      setError('Failed to load PDF file');
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   // Handle page navigation
   const goToPage = (pageNum: number) => {

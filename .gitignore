@@ -11,13 +11,10 @@ out/
 build/
 dist/
 
-# Electron
-dist-electron/
-*.exe
-*.dmg
-*.deb
-*.rpm
-*.AppImage
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+*.rs.bk
 
 # Environment variables
 .env

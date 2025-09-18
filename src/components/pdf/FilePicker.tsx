@@ -3,30 +3,40 @@
 import { Button } from '@/components/ui/button';
 import { FolderOpen } from 'lucide-react';
 import { usePDFStore } from '@/store/pdf-store';
+import { invoke } from '@tauri-apps/api/core';
 
 export default function FilePicker() {
-  const { setFilePath, setFileName } = usePDFStore();
+  const { setFilePath, setFileName, setFileData, loadPDF } = usePDFStore();
 
   const handleOpenFile = async () => {
-    if (typeof window !== 'undefined' && window.__TAURI__) {
-      try {
-        const result = await window.__TAURI__.invoke('open_file');
-        if (result) {
-          setFilePath(result.path);
-          setFileName(result.path.split(/[/\\]/).pop() || 'Unknown');
-          
-          // Convert the data to ArrayBuffer for PDF.js
-          const arrayBuffer = new Uint8Array(result.data).buffer;
-          // Store the buffer in the store for PDF loading
-          // We'll need to update the store to handle this
-        }
-      } catch (error) {
-        console.error('Error opening file:', error);
+    console.log('Opening file dialog...');
+    
+    try {
+      const result = await invoke('open_file');
+      console.log('File dialog result:', result);
+      
+      if (result) {
+        const fileName = result.path.split(/[/\\]/).pop() || 'Unknown';
+        console.log('Selected file:', fileName);
+        
+        // Store file information
+        setFilePath(result.path);
+        setFileName(fileName);
+        
+        // Convert the data to Uint8Array for PDF.js
+        const fileData = new Uint8Array(result.data);
+        setFileData(fileData);
+        
+        // Load the PDF
+        await loadPDF(fileData.buffer);
+        console.log('PDF loaded successfully');
+      } else {
+        console.log('No file selected');
       }
-    } else {
-      // Fallback for web development
-      console.log('Tauri API not available - running in web mode');
-      // For now, just show a placeholder
+    } catch (error) {
+      console.error('Error opening file:', error);
+      // Fallback for web development or if Tauri API fails
+      console.log('Tauri API error - falling back to demo mode');
       setFilePath('demo.pdf');
       setFileName('demo.pdf');
     }
