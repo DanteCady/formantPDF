@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PDF Desktop Application
 
-## Getting Started
+A comprehensive desktop PDF application built with Next.js 14, Electron, and modern web technologies. This application provides Adobe-like PDF editing capabilities including viewing, annotating, editing, form filling, redaction, and OCR functionality.
 
-First, run the development server:
+## Tech Stack
 
+- **Framework**: Next.js 14 (App Router) + Electron
+- **Language**: TypeScript
+- **UI**: Tailwind CSS + shadcn/ui
+- **PDF Rendering**: pdfjs-dist
+- **PDF Editing**: pdf-lib
+- **OCR**: Tesseract.js
+- **State Management**: Zustand
+- **Build Tool**: electron-builder
+
+## Features
+
+- ✅ PDF viewing and rendering
+- ✅ Basic PDF editing (text, images, pages)
+- ✅ Annotation layer (highlight, text, draw, redact)
+- ✅ Thumbnails sidebar
+- ✅ Search functionality
+- ✅ Form filling capabilities
+- ✅ Redaction tools
+- ✅ OCR integration
+- ✅ Cross-platform desktop app
+
+## Development Workflow
+
+### Git Flow
+
+We use a simplified Git flow with the following branches:
+
+- `master` - Production-ready code
+- `develop` - Integration branch for features
+- `feature/*` - Feature development branches
+- `hotfix/*` - Critical bug fixes
+
+### Branch Naming Convention
+
+- `feature/pdf-viewer` - New features
+- `feature/annotation-layer` - Feature development
+- `hotfix/critical-bug` - Emergency fixes
+
+### Getting Started
+
+1. **Clone and setup**:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository>
+cd pdf_converter
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Development mode**:
+```bash
+# Start Next.js dev server
+npm run dev:next
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Start Electron (in another terminal)
+npm run dev:electron
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Or run both concurrently
+npm run dev
+```
 
-## Learn More
+3. **Building**:
+```bash
+# Build for production
+npm run build
 
-To learn more about Next.js, take a look at the following resources:
+# Package Electron app
+npm run dist
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Development Commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Development
+npm run dev              # Run both Next.js and Electron
+npm run dev:next         # Next.js dev server only
+npm run dev:electron     # Electron only
 
-## Deploy on Vercel
+# Building
+npm run build            # Build Next.js app
+npm run build:electron   # Build Electron app
+npm run dist             # Full build and package
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Linting
+npm run lint             # Run ESLint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Project Structure
+
+```
+├── electron/                 # Electron main process
+│   ├── main.ts              # Main process entry point
+│   ├── preload.ts           # Preload script
+│   └── tsconfig.json        # Electron TypeScript config
+├── src/
+│   ├── app/                 # Next.js App Router
+│   ├── components/          # React components
+│   │   ├── ui/             # shadcn/ui components
+│   │   └── pdf/            # PDF-specific components
+│   ├── store/              # Zustand stores
+│   ├── types/              # TypeScript type definitions
+│   └── lib/                # Utility functions
+├── public/                  # Static assets
+└── dist-electron/          # Built Electron files
+```
+
+## Contributing
+
+1. Create a feature branch from `develop`
+2. Make your changes
+3. Test thoroughly
+4. Create a pull request to `develop`
+5. After review and testing, merge to `develop`
+6. When ready for release, merge `develop` to `master`
+
+## License
+
+MIT License - see LICENSE file for details.
