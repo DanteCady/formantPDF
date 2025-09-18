@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 
-// Dynamically import PDFRenderer to avoid SSR issues
+// Dynamically import PDFRenderer to avoid SSR issues with PDF.js
 const PDFRenderer = dynamic(() => import('./PDFRenderer'), {
   ssr: false,
   loading: () => (
@@ -37,7 +37,6 @@ interface PDFViewerProps {
 export default function PDFViewer({ className }: PDFViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const {
     pdfDocument,
@@ -49,7 +48,8 @@ export default function PDFViewer({ className }: PDFViewerProps) {
     setScale,
     setRotation,
     filePath,
-    fileName
+    fileName,
+    fileData
   } = usePDFStore();
 
 
@@ -189,44 +189,8 @@ export default function PDFViewer({ className }: PDFViewerProps) {
         ref={containerRef}
         className="flex-1 overflow-auto bg-gray-100 p-4"
       >
-        {isLoading && (
-          <div className="flex items-center justify-center h-full">
-            <div className="text-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-              <p className="text-gray-600">Loading PDF...</p>
-            </div>
-          </div>
-        )}
 
-        {error && (
-          <div className="flex items-center justify-center h-full">
-            <div className="text-center text-red-600">
-              <p className="text-lg font-medium mb-2">Error</p>
-              <p>{error}</p>
-            </div>
-          </div>
-        )}
-
-        {!isLoading && !error && !pdfDocument && (
-          <div className="flex items-center justify-center h-full">
-            <div className="text-center text-gray-600">
-              <FileText className="h-16 w-16 mx-auto mb-4 text-gray-400" />
-              <p className="text-lg font-medium mb-2">No PDF Loaded</p>
-              <p>Open a PDF file to get started</p>
-            </div>
-          </div>
-        )}
-
-        {pdfDocument && !isLoading && !error && (
-          <div className="flex justify-center">
-            <PDFRenderer
-              pdfDocument={pdfDocument}
-              currentPage={currentPage}
-              scale={scale}
-              rotation={rotation}
-            />
-          </div>
-        )}
+        <PDFRenderer fileData={fileData} />
       </div>
     </div>
   );

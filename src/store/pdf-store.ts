@@ -46,13 +46,13 @@ export interface PDFState {
   // Actions
   setPdfDocument: (doc: PDFDocumentProxy) => void;
   setCurrentPage: (page: number) => void;
+  setTotalPages: (pages: number) => void;
   setScale: (scale: number) => void;
   setRotation: (rotation: number) => void;
   setFilePath: (path: string | null) => void;
   setFileName: (name: string | null) => void;
   setFileData: (data: Uint8Array | null) => void;
   setIsModified: (modified: boolean) => void;
-  loadPDF: (source: string | ArrayBuffer) => Promise<void>;
   setSidebarOpen: (open: boolean) => void;
   setActiveTool: (tool: PDFState['activeTool']) => void;
   setShowThumbnails: (show: boolean) => void;
@@ -96,6 +96,8 @@ export const usePDFStore = create<PDFState>((set, get) => ({
   
   setCurrentPage: (page) => set({ currentPage: page }),
   
+  setTotalPages: (pages) => set({ totalPages: pages }),
+  
   setScale: (scale) => set({ scale }),
   
   setRotation: (rotation) => set({ rotation }),
@@ -107,25 +109,6 @@ export const usePDFStore = create<PDFState>((set, get) => ({
   setFileData: (data) => set({ fileData: data }),
   
   setIsModified: (modified) => set({ isModified: modified }),
-  
-  loadPDF: async (source) => {
-    try {
-      const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
-      
-      const loadingTask = pdfjs.getDocument(source);
-      const pdf = await loadingTask.promise;
-      
-      set({ 
-        pdfDocument: pdf, 
-        totalPages: pdf.numPages,
-        currentPage: 1 
-      });
-    } catch (error) {
-      console.error('Error loading PDF:', error);
-      throw error;
-    }
-  },
   
   setSidebarOpen: (open) => set({ sidebarOpen: open }),
   

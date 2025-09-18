@@ -1,69 +1,24 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-
-// Set up PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
+import dynamic from 'next/dynamic';
 
 interface PDFRendererProps {
-  pdfDocument: any;
-  currentPage: number;
-  scale: number;
-  rotation: number;
-  onRenderComplete?: () => void;
+  fileData: Uint8Array | null;
 }
 
-export default function PDFRenderer({ 
-  pdfDocument, 
-  currentPage, 
-  scale, 
-  rotation, 
-  onRenderComplete 
-}: PDFRendererProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+// Dynamically import PDFCanvas to avoid SSR issues with PDF.js
+const PDFCanvas = dynamic(() => import('./PDFCanvas'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center h-full">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
+        <p className="text-gray-600">Loading PDF Library...</p>
+      </div>
+    </div>
+  )
+});
 
-  const renderPage = async () => {
-    if (!pdfDocument || !canvasRef.current) return;
-
-    try {
-      const page = await pdfDocument.getPage(currentPage);
-      const canvas = canvasRef.current;
-      const context = canvas.getContext('2d');
-
-      if (!context) return;
-
-      // Calculate viewport with rotation
-      let viewport = page.getViewport({ scale });
-      
-      if (rotation !== 0) {
-        viewport = page.getViewport({ scale, rotation: rotation * Math.PI / 180 });
-      }
-
-      canvas.height = viewport.height;
-      canvas.width = viewport.width;
-
-      const renderContext = {
-        canvasContext: context,
-        viewport: viewport,
-      };
-
-      await page.render(renderContext).promise;
-      onRenderComplete?.();
-    } catch (error) {
-      console.error('Error rendering page:', error);
-    }
-  };
-
-  useEffect(() => {
-    renderPage();
-  }, [pdfDocument, currentPage, scale, rotation]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="max-w-full max-h-full"
-      style={{ display: 'block', margin: '0 auto' }}
-    />
-  );
+export default function PDFRenderer({ fileData }: PDFRendererProps) {
+  return <PDFCanvas fileData={fileData} />;
 }

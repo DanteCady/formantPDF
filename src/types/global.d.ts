@@ -5,5 +5,6 @@ declare global {
     __TAURI__: {
       invoke: (command: string, args?: any) => Promise<any>;
     };
+    pdfjsLib: any;
   }
 }
