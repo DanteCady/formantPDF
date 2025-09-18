@@ -53,8 +53,13 @@ export default function PDFThumbnails() {
   }
 
   return (
-    <ScrollArea className="h-full">
-      <div className="p-2 space-y-2">
+    <div className="h-full flex flex-col">
+      <div className="p-2 border-b border-gray-200 bg-gray-50">
+        <h4 className="text-xs font-medium text-gray-700 uppercase tracking-wide">Pages</h4>
+      </div>
+      <div className="flex-1 overflow-hidden">
+        <ScrollArea className="h-full">
+          <div className="p-2 space-y-2">
         <Document
           file={fileConfig}
           onLoadSuccess={onDocumentLoadSuccess}
@@ -104,7 +109,9 @@ export default function PDFThumbnails() {
             );
           })}
         </Document>
+          </div>
+        </ScrollArea>
       </div>
-    </ScrollArea>
+    </div>
   );
 }

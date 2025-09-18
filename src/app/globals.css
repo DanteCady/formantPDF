@@ -138,3 +138,33 @@
   display: block;
   user-select: none;
 }
+
+/* Ensure body and html don't scroll */
+html, body {
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Custom scrollbar for thumbnails */
+.thumbnails-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #9CA3AF #F3F4F6;
+}
+
+.thumbnails-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.thumbnails-scroll::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 4px;
+}
+
+.thumbnails-scroll::-webkit-scrollbar-thumb {
+  background: #9CA3AF;
+  border-radius: 4px;
+}
+
+.thumbnails-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6B7280;
+}

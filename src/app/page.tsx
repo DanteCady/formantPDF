@@ -3,6 +3,7 @@
 import PDFViewer from '@/components/pdf/PDFViewer';
 import FilePicker from '@/components/pdf/FilePicker';
 import MenuBar from '@/components/ui/MenuBar';
+import ToolRibbon from '@/components/pdf/ToolRibbon';
 import dynamic from 'next/dynamic';
 
 // Dynamically import PDFThumbnails to avoid SSR issues
@@ -21,13 +22,16 @@ export default function Home() {
       {/* Menu Bar */}
       <MenuBar />
       
+      {/* Tool Ribbon */}
+      <ToolRibbon />
+      
       {/* Main Content */}
       <div className="flex-1 flex">
         {/* Sidebar */}
-        <aside className="w-64 bg-white border-r border-gray-200 flex flex-col">
+        <aside className="w-64 bg-white border-r border-gray-200" style={{ display: 'flex', flexDirection: 'column' }}>
           <FilePicker />
           {/* Thumbnails */}
-          <div className="flex-1">
+          <div style={{ flex: 1, minHeight: 0 }}>
             <PDFThumbnails />
           </div>
         </aside>
