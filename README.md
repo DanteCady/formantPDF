@@ -1,4 +1,4 @@
-# PDF Desktop Application
+# Formant PDF Application
 
 A comprehensive desktop PDF application built with Next.js 14, Electron, and modern web technologies. This application provides Adobe-like PDF editing capabilities including viewing, annotating, editing, form filling, redaction, and OCR functionality.
 
