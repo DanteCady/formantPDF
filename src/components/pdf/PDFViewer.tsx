@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 
-// Dynamically import PDFRenderer to avoid SSR issues with PDF.js
+// Dynamically import PDF components to avoid SSR issues with PDF.js
 const PDFRenderer = dynamic(() => import('./PDFRenderer'), {
   ssr: false,
   loading: () => (
@@ -29,6 +29,7 @@ const PDFRenderer = dynamic(() => import('./PDFRenderer'), {
     </div>
   )
 });
+
 
 interface PDFViewerProps {
   className?: string;
@@ -189,7 +190,6 @@ export default function PDFViewer({ className }: PDFViewerProps) {
         ref={containerRef}
         className="flex-1 overflow-auto bg-gray-100 p-4"
       >
-
         <PDFRenderer fileData={fileData} />
       </div>
     </div>

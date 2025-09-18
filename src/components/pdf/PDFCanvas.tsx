@@ -30,6 +30,7 @@ export default function PDFCanvas({ fileData }: PDFCanvasProps) {
     setTotalPages,
     setScale,
     setRotation,
+    setPdfDocument,
   } = usePDFStore();
 
   const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
